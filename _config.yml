@@ -1,0 +1,309 @@
+# -----------------------------------------------------------------------------
+# Site settings
+# -----------------------------------------------------------------------------
+
+title: blank # the website title (if blank, full name will be used instead)
+first_name: Dahai
+last_name: Yu
+# Used in search snippets and Open Graph previews.
+description: >
+  Dahai Yu is a Computer Science Ph.D. candidate at Florida State University (FSU), working on trustworthy spatiotemporal machine learning, uncertainty quantification, and generative models for urban data.
+footer_text: >
+  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with the
+  <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+keywords: Dahai Yu, spatiotemporal data mining, uncertainty quantification, trustworthy machine learning, generative models, urban computing, Florida State University
+# Appended to the name in the homepage title.
+tagline: Ph.D. Candidate, Florida State University
+
+# Homepage Person metadata for search engines.
+person:
+  job_title: Ph.D. Candidate in Computer Science
+  affiliation: Florida State University
+  affiliation_url: https://www.cs.fsu.edu/
+  alumni_of: Peking University
+  alumni_of_url: https://english.pku.edu.cn/
+  # `knowsAbout` topics. Deliberately not derived from `keywords:` above, whose first item is the name itself -- that would claim he is an expert on himself.
+  knows_about:
+    - spatiotemporal data mining
+    - uncertainty quantification
+    - trustworthy machine learning
+    - generative models
+    - urban computing
+
+# Search Console HTML-tag token for the URL-prefix property.
+google_site_verification: "-B5nGv1wXfdHicu7qOFOE_G40ZXREA850jKc9ciiZn8" # quoted: the token starts with a dash
+
+lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
+icon: 😎 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+
+url: https://ufodestiny.github.io # the base hostname & protocol for your site
+baseurl: "" # the subpath of your site, e.g. /blog/. Leave blank for root
+last_updated: true # set to true if you want to display last updated in the footer
+back_to_top: true # set to false to disable the back to top button
+
+# -----------------------------------------------------------------------------
+# al-folio API (v1.x)
+# -----------------------------------------------------------------------------
+
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  # Distill is unused (no page uses `layout: distill` and `al_folio_distill` is not in `plugins`), but al_folio_core's config contract warns unless both `engine` and `source` are set.
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+  features:
+    cv:
+      enabled: true
+
+# -----------------------------------------------------------------------------
+# Layout
+# -----------------------------------------------------------------------------
+
+navbar_fixed: true
+footer_fixed: false # false = footer sits at the bottom of the page, not a floating bar
+search_enabled: true
+socials_in_search: true
+bib_search: true
+
+# Dimensions
+max_width: 930px
+
+# -----------------------------------------------------------------------------
+# Open Graph & Schema.org
+# -----------------------------------------------------------------------------
+# Display links to the page with a preview object on social media. see https://schema.org/docs/faq.html for more information
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+
+# The preview thumbnail for a shared link. Without it every share (LinkedIn, Slack, WeChat, ...) is a text-only card. The theme prepends `url` + `baseurl`, so a site-relative path is what belongs here.
+og_image: /assets/img/prof_pic.jpg
+
+# -----------------------------------------------------------------------------
+# Collections
+# -----------------------------------------------------------------------------
+
+collections:
+  # Every item is `inline: true` and shown on / and /news/, so a detail page would be a one-sentence page titled from its file name. `output: false` still loads the items (news.liquid and al_search read `site.news`) but stops writing them as pages and listing them in the sitemap.
+  news:
+    output: false
+
+# -----------------------------------------------------------------------------
+# Jekyll settings
+# -----------------------------------------------------------------------------
+
+# Markdown and syntax highlight
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    css_class: "highlight"
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+      start_line: 1
+
+# Includes & excludes
+include: ["_pages"]
+# Jekyll adds Gemfile, Gemfile.lock and vendor/bundle/ on its own.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - LICENSE
+  - README.md
+  - tools # tools/check.py is a dev script; without this it is published at /tools/
+
+# Theme assets are filtered separately by _plugins/prune_theme_assets.rb.
+
+# Use al_folio_core as the theme runtime; local files can still override theme files.
+theme: al_folio_core
+
+# Plug-ins
+# Must stay in sync with the Gemfile: a plugin listed in only one of the two is inert.
+plugins:
+  - jekyll-3rd-party-libraries
+  - jekyll-cache-bust
+  - jekyll-email-protect
+  - jekyll-imagemagick
+  - jekyll-link-attributes
+  - jekyll-minifier
+  - jekyll-regex-replace
+  - jekyll/scholar
+  - jekyll-sitemap
+  - jekyll-socials
+  - jekyll-terser
+  - jekyll-toc
+  - jemoji
+
+  # al-folio plugins
+  - al_folio_core
+  - al_icons
+  - al_folio_cv
+  - al_citations
+  - al_img_tools
+  - al_search
+
+# Front matter shared by news entries and static assets.
+defaults:
+  - scope:
+      path: ""
+      type: news
+    values:
+      layout: post
+      inline: true
+      related_posts: false
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
+
+sass:
+  style: compressed
+  sourcemap: never # main.css.map is 65 KB of build output only devtools would read
+
+# -----------------------------------------------------------------------------
+# Jekyll Minifier
+# -----------------------------------------------------------------------------
+
+jekyll-minifier:
+  compress_javascript: false # set to false since we are using terser as the js minifier
+  # CSS is already minified upstream (Tailwind build ships tailwind.css; main.scss is compiled with sass `style: compressed`). Re-minifying via cssminify2 mangles Tailwind v4 spacing tokens inside calc(), turning `var(--spacing)` into the invalid `var( -  - spacing)` and breaking every spacing/positioning utility (e.g. .fixed-top -> broken navbar). Disable it.
+  compress_css: false
+  exclude: ["robots.txt"]
+
+# -----------------------------------------------------------------------------
+# Terser
+# -----------------------------------------------------------------------------
+
+terser:
+  compress:
+    drop_console: true
+
+# -----------------------------------------------------------------------------
+# Jekyll Scholar
+# -----------------------------------------------------------------------------
+
+scholar:
+  last_name: [Yu]
+  first_name: [Dahai, D.]
+
+  style: apa
+  locale: en
+
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  # The `latex` filter would fight MathJax if math ever goes into an abstract; see "Optional Features" below and https://github.com/alshedivat/al-folio/issues/357.
+  bibtex_filters: [latex, smallcaps, superscript]
+
+  replace_strings: true
+  join_strings: true
+
+  details_dir: bibliography
+  details_link: Details
+
+  query: "@*"
+  group_by: year
+  group_order: descending
+
+# Theme-specific fields hidden from exported BibTeX.
+filtered_bibtex_keywords: [abbr, abstract, arxiv, bibtex_show, code, html, preview, selected]
+
+# Enables both the thumbnail and venue badge in bibliography entries.
+enable_publication_thumbnails: true
+
+# Author list: the rest are revealed on click.
+max_author_limit: # show all authors so verified links render for every position
+more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
+
+# -----------------------------------------------------------------------------
+# Jekyll Link Attributes
+# -----------------------------------------------------------------------------
+
+# These are the defaults
+external_links:
+  enabled: true
+  rel: external nofollow noopener
+  target: _blank
+  exclude:
+
+# -----------------------------------------------------------------------------
+# Responsive WebP Images
+# -----------------------------------------------------------------------------
+
+# ImageMagick is installed by both workflows.
+imagemagick:
+  enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
+  widths:
+    - 480
+    - 800
+    - 1400
+  input_directories:
+    - assets/img/
+  input_formats: # the only image types in assets/img/
+    - ".jpg"
+    - ".png"
+  output_formats:
+    webp: "-auto-orient -quality 85"
+
+# Lazy loading images
+lazy_loading_images: true # enables lazy loading of images (recommended)
+
+# -----------------------------------------------------------------------------
+# Optional Features
+# -----------------------------------------------------------------------------
+
+# Math support requires al_math, MathJax and enable_math.
+enable_darkmode: true # enables switching between light/dark modes
+enable_navbar_social: true # social links on the left of the navbar (about page)
+enable_medium_zoom: true # enables image zoom feature (as on medium.com)
+enable_progressbar: true # enables a horizontal progress bar linked to the vertical scroll position
+
+# -----------------------------------------------------------------------------
+# Library versions
+# -----------------------------------------------------------------------------
+
+# Pinned CDN assets used by the active theme features.
+third_party_libraries:
+  download: false # if true, download the versions of the libraries specified below and use the downloaded files
+  fontawesome:
+    integrity:
+      css: "sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks="
+    url:
+      css: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{version}}/css/all.min.css"
+    version: "7.3.1"
+  academicons:
+    integrity:
+      css: "sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw="
+    url:
+      css: "https://cdn.jsdelivr.net/npm/academicons@{{version}}/css/academicons.min.css"
+    version: "1.9.5"
+  google_fonts:
+    url:
+      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+  tocbot:
+    integrity:
+      css: "sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0="
+      js: "sha256-1A0KxiAT5pK8GDWLlogVyRM5IRz23x2nfe4r09s0t/o="
+    url:
+      css: "https://cdn.jsdelivr.net/npm/tocbot@{{version}}/dist/tocbot.css"
+      js: "https://cdn.jsdelivr.net/npm/tocbot@{{version}}/dist/tocbot.min.js"
+    version: "4.36.8"
+  scholar-icons:
+    integrity:
+      css: "sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY="
+    url:
+      css: "https://cdn.jsdelivr.net/npm/scholar-icons@{{version}}/css/scholar-icons.css"
+    version: "1.0.3"
+  vanilla-back-to-top:
+    integrity:
+      js: "sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg="
+    url:
+      js: "https://cdn.jsdelivr.net/npm/vanilla-back-to-top@{{version}}/dist/vanilla-back-to-top.min.js"
+    version: "7.2.1"

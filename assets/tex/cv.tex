@@ -1,0 +1,124 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage{parskip}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[hscale=0.9,top=12mm,bottom=10mm]{geometry}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[unicode,draft=false]{hyperref}
+\usepackage{fontawesome5}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\definecolor{PubJournal}{HTML}{C43122}
+\definecolor{PubTitle}{HTML}{1E4FA1}
+\definecolor{FSUBrown}{HTML}{6B3F2A}
+\definecolor{PKURed}{HTML}{8B1A1A}
+
+\newcommand{\jourpub}[1]{\textcolor{PubJournal}{\textbf{[#1]}}}
+\newcommand{\pubtitle}[1]{\textcolor{PubTitle}{#1}}
+
+\begin{document}
+\pagestyle{empty}
+\vspace*{-1.3cm}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+
+\Huge{Dahai Yu} \\[7.5pt]
+
+\href{https://ufodestiny.github.io}{\raisebox{-0.05\height}\faGlobe\ Home} $|$
+\href{mailto:dahai.yu@fsu.edu}{\raisebox{-0.05\height}\faEnvelope\ dahai.yu@fsu.edu} $|$
+\href{tel:+18506885790}{\raisebox{-0.05\height}\faMobile\ (+1) 850-688-5790} $|$
+\href{https://www.linkedin.com/in/dahai-yu/}{\raisebox{-0.05\height}\faLinkedin\ LinkedIn} $|$
+\href{https://scholar.google.com/citations?user=8eH-vRUAAAAJ}{\raisebox{-0.05\height}\faGraduationCap\ Google Scholar} $|$
+\href{https://github.com/UFOdestiny}{\raisebox{-0.05\height}\faGithub\ GitHub} \\
+\end{tabularx}
+
+\vspace*{-0.25cm}
+
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+Ph.D. Candidate in Computer Science (GPA: \textbf{4.0/4.0}), \textbf{\textcolor{FSUBrown}{Florida State University}} & 2023 -- Present \\
+
+Advisor: Guang Wang & \\[2pt]
+
+B.S. in Big Data Management and Application, \textbf{\textcolor{PKURed}{Peking University}} & 2019 -- 2023 \\
+
+Honors: Third Prize Scholarship; Challenge Cup (Second Prize), \textbf{\textcolor{PKURed}{Peking University}} & 2021 -- 2022 \\
+
+Honors: The Dean’s Award for Doctoral Excellence, \textbf{\textcolor{FSUBrown}{Florida State University}} & 2026 \\
+
+\end{tabularx}
+\vspace*{-0.25cm}
+
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}X@{}}
+\textbf{LLM Post-Training}: SFT, instruction tuning, preference optimization (DPO/RLHF), reward modeling\\
+\textbf{AI}: GNNs, spatiotemporal modeling, uncertainty quantification \\
+
+\end{tabularx}
+\vspace*{-0.25cm}
+
+\section{Experience}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\textbf{Florida State University}, Graduate Research Assistant & 2023 -- Present \\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Uncertainty-aware spatiotemporal prediction for energy demand, human mobility, and healthcare access.}\\[3pt]
+\textbf{X-tech (Beijing) Ltd. \& Hundsun Technologies (Beijing) Inc.} & 2022 -- 2023 \\
+\multicolumn{2}{@{}l@{}}{Quantitative Developer Intern (Options \& Backtesting)}\\
+\multicolumn{2}{@{}p{\linewidth}@{}}{Built an options analytics platform for indicator monitoring and strategy diagnostics, and a backtesting pipeline with transaction-cost modeling and risk metrics.}
+\end{tabularx}
+\vspace*{-0.25cm}
+
+\section{Publications}
+
+\begin{enumerate}[leftmargin=1.2em,label=\arabic*.,itemsep=2pt,parsep=0pt,topsep=1pt]
+
+\item \jourpub{AAAI'27} \textbf{Dahai Yu}, Lin Jiang, Rongchao Xu, and Guang Wang* \\
+\pubtitle{SymboUQ: Symbolic Uncertainty Quantification for Spatial Reasoning in LLMs}
+
+\item \jourpub{KDD'26} \textbf{Dahai Yu}, Rongchao Xu, Lin Jiang, and Guang Wang* \\
+\pubtitle{EnergyMamba: An Uncertainty-Aware Graph-Enhanced Selective State Space Model for Energy Consumption Prediction}
+
+\item \jourpub{AAAI'26, AI for Social Impact (Oral)} \textbf{Dahai Yu}, Rongchao Xu, Dingyi Zhuang, Yuheng Bu, Shenhao Wang, and Guang Wang* \\
+\pubtitle{TrustEnergy: A Unified Framework for Accurate and Reliable User-level Energy Usage Prediction}
+
+\item \jourpub{IJCAI'26} \textbf{Dahai Yu}, Lin Jiang, Rongchao Xu, and Guang Wang* \\
+\pubtitle{HealthMamba: An Uncertainty-aware Spatiotemporal Graph State Space Model for Effective and Reliable Healthcare Facility Visit Prediction}
+
+\item \jourpub{SIGSPATIAL'25} \textbf{Dahai Yu}, Dingyi Zhuang, Lin Jiang, Rongchao Xu, Xinyue Ye, Yuheng Bu, Shenhao Wang, and Guang Wang* \\
+\pubtitle{UQGNN: Uncertainty Quantification of GNNs for Multivariate Spatiotemporal Prediction}
+
+\item \jourpub{SpatialConnect'26 at SIGSPATIAL} \textbf{Dahai Yu}, Zhe He, Amber DeJohn, Xinyue Ye, and Guang Wang \\
+\pubtitle{Measuring Healthcare Accessibility and Resilience for Smart and Connected Rural Communities: A Florida Panhandle Case Study}
+
+\item \jourpub{KDD'27, AI for Sciences (Oral)} Lin Jiang, \textbf{Dahai Yu}, Ravikumar Gelli, and Guang Wang \\
+\pubtitle{SynEnergy: Anomaly Semantic-Guided Diffusion for Synthetic Energy Data Generation}
+
+\item \jourpub{NeurIPS'26} Lin Jiang, \textbf{Dahai Yu}, Ximiao Li, and Guang Wang* \\
+\pubtitle{E4GEN: Event-level Explainable Extreme-Enhanced Time-series Generation}
+
+\item \jourpub{SIAM SDM'26} Rongchao Xu, Lin Jiang, \textbf{Dahai Yu}, Ximiao Li, and Guang Wang \\
+\pubtitle{MBDiff: Multi-view Behavior-aware Diffusion Model for Probabilistic Utility Data Imputation}
+
+% \item \jourpub{CIKM'26} Ximiao Li, Lin Jiang, Rongchao Xu, \textbf{Dahai Yu}, Zhe He, and Guang Wang \\
+% \pubtitle{SynEHR: Joint Modeling Inter-visit Temporal Evolution and Intra-visit Clinical Structure for Longitudinal EHR Synthesis}
+
+% \item \jourpub{ACM IMWUT/UbiComp'26} Rongchao Xu, Lin Jiang, \textbf{Dahai Yu}, Ximiao Li, and Guang Wang* \\
+% \pubtitle{SynHAT: A Two-stage Coarse-to-Fine Diffusion Framework for Synthesizing Human Activity Traces}
+
+\item \jourpub{IJCAI'25} Lin Jiang, \textbf{Dahai Yu}, Rongchao Xu, Tian Tang, and Guang Wang* \\
+\pubtitle{Uncertainty-aware Predict-Then-Optimize Framework for Equitable Post-Disaster Power Restoration}
+
+% \item \jourpub{Management Science (Under minor revision)} Yan Leng, Yunxin Sang, \textbf{Dahai Yu}, Binwu Wang, Yang Wang, and Guang Wang \\
+% \pubtitle{FusionTransNet for Smart Urban Mobility: Spatiotemporal Traffic Forecasting Through Multimodal Network Integration}
+
+\end{enumerate}
+
+\vfill
+
+\end{document}

@@ -1,0 +1,157 @@
+@use "variables" as v;
+
+// Local partial loaded after the theme. Match its selector specificity.
+:root {
+  --global-theme-color: #782f40;
+  --global-hover-color: #782f40;
+  --global-code-bg-color: rgba(120, 47, 64, 0.05);
+  --local-year-color: #666666;
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #c96a80;
+  --global-hover-color: #c96a80;
+  --local-year-color: #969696;
+}
+
+.publications h2.bibliography {
+  color: var(--local-year-color);
+}
+
+html[data-theme="dark"] .bibsearch-form-input {
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border-color: var(--global-divider-color);
+}
+
+// The bibliography template marks the site author's name with em.
+.publications ol.bibliography li .author > em {
+  font-weight: 700;
+  border-bottom: none;
+}
+
+#toc-sidebar .toc-link,
+.post-description,
+.publications ol.bibliography li .hidden {
+  font-size: 1rem;
+}
+
+// The CV stylesheet loads after main.css. The location must wrap on mobile.
+.cv p.location {
+  font-size: 1rem;
+  white-space: normal;
+}
+
+// The CV template sets the heading size inline.
+.cv h6[style] {
+  font-size: 1rem !important;
+}
+
+// The button is smaller than the library default, so center the icon in the actual circle.
+#back-to-top {
+  display: grid;
+  place-items: center;
+}
+
+#back-to-top > svg {
+  margin: 0;
+}
+
+// al-folio wraps a page with a left TOC in two Bootstrap columns.
+[role="main"] > .row:has(> .col-sm-9 .cv) {
+  position: relative;
+
+  > .col-sm-3,
+  > .col-sm-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  @media (min-width: (v.$max-content-width + 340px)) {
+    > .col-sm-3 {
+      position: absolute;
+      inset: 0 100% 0 auto;
+      width: min(13rem, calc((100vw - 100%) / 2));
+    }
+
+    #toc-sidebar {
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+    }
+  }
+
+  @media (min-width: 577px) and (max-width: (v.$max-content-width + 339px)) {
+    #toc-sidebar > .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+      padding: 0 0 1rem;
+    }
+  }
+}
+
+.activities {
+  h2:not(:first-child) {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .review-groups,
+  .collaborators {
+    display: grid;
+    gap: 1rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .card > :first-child {
+    margin-top: 0;
+  }
+
+  .card > :last-child {
+    margin-bottom: 0;
+  }
+
+  .service-notes {
+    margin-top: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.6rem;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--global-divider-color);
+    padding: 0.45rem 0;
+    vertical-align: top;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-left: 0.75rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .review-groups p {
+    margin: 0.65rem 0 0;
+  }
+
+  .collaborators {
+    padding: 0;
+    list-style: none;
+    row-gap: 1rem;
+  }
+}
